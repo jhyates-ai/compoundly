@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compoundly — What should I invest in?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:#c0152a; --primary-light:#fdedf0;
+      --secondary:#1a3fa3; --secondary-mid:#b8c8f5; --secondary-light:#edf0fc;
+      --ink:#0f1623; --muted:#5f6e85; --bg:#f8f8fb; --white:#ffffff; --radius:14px;
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    .container { max-width:760px; margin:0 auto; padding:0 24px; }
+
+    nav { padding:22px 0; border-bottom:1px solid #e8e8e4; background:var(--white); position:sticky; top:0; z-index:100; }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; max-width:760px; margin:0 auto; padding:0 24px; }
+    .logo { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--primary); text-decoration:none; letter-spacing:-0.5px; }
+    .nav-back { font-size:0.85rem; color:var(--secondary); text-decoration:none; font-weight:500; transition:opacity 0.15s; }
+    .nav-back:hover { opacity:0.7; }
+
+    .page-header { padding:56px 0 48px; }
+    .page-label { display:inline-block; background:var(--secondary-light); color:var(--secondary); font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:6px 16px; border-radius:100px; margin-bottom:20px; }
+    .page-header h1 { font-family:'DM Serif Display',serif; font-size:clamp(2rem,5vw,3rem); letter-spacing:-0.8px; line-height:1.15; margin-bottom:16px; }
+    .page-header h1 em { font-style:italic; color:var(--primary); }
+    .page-header .intro { font-size:1.05rem; color:var(--muted); font-weight:300; max-width:560px; line-height:1.7; }
+
+    .content { padding-bottom:80px; display:flex; flex-direction:column; gap:28px; }
+
+    .card { background:var(--white); border:1px solid #e8e8e4; border-radius:var(--radius); padding:40px 36px; box-shadow:0 4px 20px rgba(0,0,0,0.04); }
+    .section-label { font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--secondary); margin-bottom:10px; }
+    .card h2 { font-family:'DM Serif Display',serif; font-size:1.7rem; letter-spacing:-0.4px; line-height:1.2; margin-bottom:18px; }
+    .card h2 em { font-style:italic; color:var(--primary); }
+    .card p { font-size:1rem; color:var(--muted); line-height:1.75; margin-bottom:16px; }
+    .card p:last-of-type { margin-bottom:0; }
+    .card p strong { color:var(--ink); font-weight:600; }
+
+    /* =============================================
+       ASSET TYPE TILES — the big grid of options
+       ============================================= */
+    .asset-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .asset-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      border: 1.5px solid #e8e8e4;
+      border-radius: 12px;
+      padding: 20px 20px;
+      background: var(--bg);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .asset-tile:hover {
+      border-color: var(--secondary-mid);
+      box-shadow: 0 4px 16px rgba(26,63,163,0.07);
+    }
+
+    .asset-icon {
+      font-size: 1.9rem;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 3px;
+      width: 44px;
+      text-align: center;
+    }
+
+    .asset-body { flex: 1; }
+
+    .asset-body .asset-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .asset-body h3 { font-size: 0.98rem; font-weight: 600; color: var(--ink); }
+
+    .asset-body p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; margin-bottom: 0; }
+
+    /* Risk pill */
+    .risk-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 100px;
+    }
+    .risk-low    { background: #e6f7f0; color: #1a7a52; }
+    .risk-medium { background: #fef6e6; color: #9a6c00; }
+    .risk-high   { background: var(--primary-light); color: var(--primary); }
+
+    /* =============================================
+       CLEAR RECOMMENDATION BANNER
+       ============================================= */
+    .recommend-banner {
+      background: var(--secondary);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .recommend-banner .rec-icon { font-size: 2.5rem; flex-shrink: 0; }
+
+    .recommend-banner .rec-text h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .recommend-banner .rec-text p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .recommend-banner .rec-text strong { color: var(--secondary-mid); }
+
+    /* =============================================
+       HOW AN INDEX TRACKER WORKS — deep dive
+       ============================================= */
+    .tracker-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 24px 0;
+    }
+
+    .tracker-step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .tracker-step .t-num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tracker-step .t-body h3 { font-size: 0.97rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .tracker-step .t-body p  { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 0; }
+
+    /* Mini company logos strip */
+    .company-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .co-chip {
+      background: var(--secondary-light);
+      border: 1px solid var(--secondary-mid);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .co-chip .co-em { font-size: 1rem; }
+
+    /* Active vs passive comparison */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 520px) { .vs-grid { grid-template-columns: 1fr; } }
+
+    .vs-col {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #e8e8e4;
+    }
+
+    .vs-col .vs-head {
+      padding: 13px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .vs-col.active   .vs-head { background: #f5f5f2; color: var(--muted); }
+    .vs-col.passive  .vs-head { background: var(--secondary); color: var(--white); }
+
+    .vs-row {
+      padding: 11px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid #f0f0ed;
+      background: var(--white);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+
+    /* Analogy box */
+    .analogy-box {
+      background: var(--primary-light);
+      border: 1.5px solid #f5b8c0;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin: 20px 0;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .analogy-icon { font-size: 2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .analogy-text { font-size: 0.93rem; color: var(--ink); line-height: 1.65; }
+    .analogy-text strong { color: var(--primary); }
+
+    /* Warren Buffett quote */
+    .quote-box {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin: 8px 0;
+    }
+    .quote-mark { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--secondary-mid); line-height: 0.7; display: block; margin-bottom: 12px; }
+    .quote-text { font-size: 1.05rem; color: var(--white); font-style: italic; line-height: 1.7; margin-bottom: 12px; }
+    .quote-attr { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+    .takeaway { background:var(--secondary-light); border-left:3px solid var(--secondary); border-radius:0 10px 10px 0; padding:18px 22px; }
+    .takeaway p { font-size:0.95rem; color:var(--secondary); font-weight:500; margin-bottom:0; line-height:1.6; }
+
+    .next-nav { background:var(--white); border:1px solid #e8e8e4; border-radius:var(--radius); padding:28px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px; text-decoration:none; transition:box-shadow 0.15s, transform 0.15s; box-shadow:0 4px 20px rgba(0,0,0,0.04); }
+    .next-nav:hover { box-shadow:0 8px 28px rgba(0,0,0,0.09); transform:translateY(-2px); }
+    .next-nav-text  { font-size:0.8rem; color:var(--muted); margin-bottom:4px; }
+    .next-nav-title { font-family:'DM Serif Display',serif; font-size:1.2rem; color:var(--ink); letter-spacing:-0.2px; }
+    .next-arrow     { font-size:1.5rem; color:var(--secondary); flex-shrink:0; }
+
+    footer { padding:32px 0; border-top:1px solid #e8e8e4; text-align:center; }
+    footer p { font-size:0.8rem; color:var(--muted); line-height:1.8; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up  { animation:fadeUp 0.6s ease both; }
+    .delay-1  { animation-delay:0.1s; }
+    .delay-2  { animation-delay:0.22s; }
+    .delay-3  { animation-delay:0.34s; }
+    .delay-4  { animation-delay:0.44s; }
+
+    @media (max-width:600px) {
+      .card { padding:28px 20px; }
+      .recommend-banner { flex-direction:column; gap:12px; }
+      .quote-box { padding:24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="index.html">Compoundly</a>
+      <a class="nav-back" href="index.html">← Back to home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <header class="page-header fade-up">
+      <div class="page-label">Learn more</div>
+      <h1>What should I <em>invest in?</em></h1>
+      <p class="intro">
+        Walk into any bank or open any investing app and you'll be faced with
+        a bewildering list of options. Here's what they all actually mean —
+        and a clear recommendation on where to start.
+      </p>
+    </header>
+
+    <section class="content">
+
+      <!-- ============================================================
+           SECTION 1: THE LANDSCAPE — all the main asset types
+           ============================================================ -->
+      <div class="card fade-up delay-1">
+        <div class="section-label">The landscape</div>
+        <h2>There is a <em>lot</em> to choose from</h2>
+
+        <p>
+          When people talk about "investing," they could mean dozens of different
+          things. Stocks. Bonds. Funds. Property. Crypto. It can feel overwhelming.
+          Here's a plain-English breakdown of the main categories — what each one
+          is, and how risky it tends to be.
+        </p>
+
+        <div class="asset-grid">
+
+          <!-- Stocks -->
+          <div class="asset-tile">
+            <div class="asset-icon">📈</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>Stocks (shares)</h3>
+                <span class="risk-pill risk-high">Higher risk</span>
+              </div>
+              <p>A stock is a tiny slice of ownership in a single company — like Apple, Nike or HSBC. If the company grows, your slice becomes more valuable. If it struggles, it falls. Because your money is tied to one company, a bad year for that business hits your whole investment. Exciting to follow, but risky to rely on.</p>
+            </div>
+          </div>
+
+          <!-- Bonds -->
+          <div class="asset-tile">
+            <div class="asset-icon">📜</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>Bonds</h3>
+                <span class="risk-pill risk-low">Lower risk</span>
+              </div>
+              <p>A bond is essentially a loan you make to a government or company. They promise to pay you back with interest after a set period. Bonds are generally safer than stocks — but the returns are also much lower. They're often used by people closer to retirement who want to protect what they've built, rather than grow it fast.</p>
+            </div>
+          </div>
+
+          <!-- Managed funds -->
+          <div class="asset-tile">
+            <div class="asset-icon">👔</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>Actively managed funds</h3>
+                <span class="risk-pill risk-medium">Medium risk</span>
+              </div>
+              <p>A professional fund manager pools money from lots of investors and picks which stocks to buy and sell, trying to beat the market. Sounds great — but most actively managed funds fail to beat the market over the long run, and they charge significantly higher fees for the privilege. Studies consistently show that most fund managers underperform a simple tracker over 10+ years.</p>
+            </div>
+          </div>
+
+          <!-- Index trackers -->
+          <div class="asset-tile" style="border-color: var(--secondary); background: var(--secondary-light);">
+            <div class="asset-icon">🌍</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>Index tracker funds</h3>
+                <span class="risk-pill risk-medium">Medium risk</span>
+                <span style="display:inline-block; background:var(--secondary); color:var(--white); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:2px 9px; border-radius:100px;">⭐ Start here</span>
+              </div>
+              <p>Instead of picking individual stocks, a tracker fund automatically buys a tiny slice of hundreds or thousands of companies at once — tracking an entire market. Low fees, no guesswork, and historically excellent long-term returns. More on this below.</p>
+            </div>
+          </div>
+
+          <!-- ETFs -->
+          <div class="asset-tile">
+            <div class="asset-icon">🗂️</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>ETFs (Exchange-Traded Funds)</h3>
+                <span class="risk-pill risk-medium">Medium risk</span>
+              </div>
+              <p>An ETF is very similar to an index tracker fund — it holds a basket of many investments — but it trades on the stock market like a single share, so you can buy and sell it at any point during the day. Most global index trackers are now available as ETFs. For a beginner, they're essentially the same thing as a tracker fund.</p>
+            </div>
+          </div>
+
+          <!-- Property -->
+          <div class="asset-tile">
+            <div class="asset-icon">🏠</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>Property</h3>
+                <span class="risk-pill risk-medium">Medium risk</span>
+              </div>
+              <p>Buying physical property to rent out or sell. A popular long-term investment in the UK — but it requires a large upfront sum (a deposit), comes with ongoing costs (maintenance, insurance, tax), and is impossible to sell quickly if you need the money. Not a practical starting point for a teenager.</p>
+            </div>
+          </div>
+
+          <!-- Crypto -->
+          <div class="asset-tile">
+            <div class="asset-icon">🎲</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>Cryptocurrency</h3>
+                <span class="risk-pill risk-high">Very high risk</span>
+              </div>
+              <p>Digital currencies like Bitcoin or Ethereum. Prices can double — or halve — within weeks. Some people have made fortunes; many more have lost money. There's no underlying business generating profits, and the market is largely driven by speculation. Not a sensible starting point for long-term wealth building.</p>
+            </div>
+          </div>
+
+          <!-- Savings accounts -->
+          <div class="asset-tile">
+            <div class="asset-icon">🏦</div>
+            <div class="asset-body">
+              <div class="asset-top">
+                <h3>Cash savings accounts</h3>
+                <span class="risk-pill risk-low">Lowest risk</span>
+              </div>
+              <p>A regular bank savings account. Your money is safe and accessible, but the interest rates are typically much lower than long-term investment returns. Good for an emergency fund or money you'll need in the next 1–2 years. Not suitable as a long-term wealth-building tool — your money will likely lose value in real terms over time due to inflation.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Clear recommendation -->
+        <div class="recommend-banner">
+          <span class="rec-icon">🎯</span>
+          <div class="rec-text">
+            <h3>Our clear recommendation</h3>
+            <p>For a young person starting out, <strong>a global index tracker fund</strong> is by far the simplest, lowest-cost, and most proven starting point. Keep reading to understand exactly what it is and why it works.</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ============================================================
+           SECTION 2: WHAT IS AN INDEX TRACKER — deep dive
+           ============================================================ -->
+      <div class="card fade-up delay-2">
+        <div class="section-label">The deep dive</div>
+        <h2>What exactly <em>is</em> an index tracker?</h2>
+
+        <p>
+          An index tracker (also called a tracker fund, index fund, or passive fund)
+          is a type of investment that automatically copies an entire market —
+          rather than trying to pick the best bits of it.
+        </p>
+
+        <p>
+          Here's how it works, step by step:
+        </p>
+
+        <div class="tracker-steps">
+
+          <div class="tracker-step">
+            <div class="t-num">1</div>
+            <div class="t-body">
+              <h3>A stock market "index" is a list</h3>
+              <p>A stock market index is simply a ranked list of companies. The FTSE 100, for example, is a list of the 100 largest companies on the London Stock Exchange. The S&amp;P 500 is the 500 largest US companies. The MSCI World index covers over 1,500 companies across 23 countries.</p>
+            </div>
+          </div>
+
+          <div class="tracker-step">
+            <div class="t-num">2</div>
+            <div class="t-body">
+              <h3>A tracker fund buys everything on the list</h3>
+              <p>Instead of a fund manager deciding which companies to buy, a tracker fund simply buys a tiny slice of every company on the index — automatically. No human picking winners. No guesswork. Just the whole market.</p>
+            </div>
+          </div>
+
+          <div class="tracker-step">
+            <div class="t-num">3</div>
+            <div class="t-body">
+              <h3>When you invest, you own a slice of all of them</h3>
+              <p>When you put £50 into a global tracker fund, that £50 is spread — in tiny fractions — across hundreds of companies worldwide. You own a microscopic piece of all of them at once.</p>
+            </div>
+          </div>
+
+          <div class="tracker-step">
+            <div class="t-num">4</div>
+            <div class="t-body">
+              <h3>The fund updates itself automatically</h3>
+              <p>If a company grows and moves up the index, the fund buys more of it. If a company shrinks and falls off the list, the fund sells it. You don't have to do a thing — it all happens automatically in the background.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <p>For example, a global tracker fund might hold tiny pieces of companies like these — all at once:</p>
+
+        <!-- Company chip strip -->
+        <div class="company-strip">
+          <span class="co-chip"><span class="co-em">🍎</span> Apple</span>
+          <span class="co-chip"><span class="co-em">🔍</span> Google</span>
+          <span class="co-chip"><span class="co-em">📦</span> Amazon</span>
+          <span class="co-chip"><span class="co-em">🎮</span> Microsoft</span>
+          <span class="co-chip"><span class="co-em">🚗</span> Toyota</span>
+          <span class="co-chip"><span class="co-em">💊</span> Novartis</span>
+          <span class="co-chip"><span class="co-em">🏦</span> HSBC</span>
+          <span class="co-chip"><span class="co-em">👟</span> Nike</span>
+          <span class="co-chip"><span class="co-em">☕</span> Nestlé</span>
+          <span class="co-chip"><span class="co-em">✈️</span> Airbus</span>
+          <span class="co-chip">+ 1,490 more…</span>
+        </div>
+
+        <div class="analogy-box">
+          <span class="analogy-icon">🥚</span>
+          <p class="analogy-text">
+            If you put all your money in one company and it fails, you lose everything.
+            But if you own <strong>1,500 companies at once</strong>, one failure barely
+            dents you. The others keep going. This spreading of risk is called
+            <strong>diversification</strong> — and it's one of the most important
+            principles in investing.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- ============================================================
+           SECTION 3: ACTIVE vs PASSIVE — why trackers win
+           ============================================================ -->
+      <div class="card fade-up delay-3">
+        <div class="section-label">Why trackers beat the experts</div>
+        <h2>Shouldn't a clever fund manager <em>do better?</em></h2>
+
+        <p>
+          It seems logical — surely a professional who studies markets full-time
+          should be able to pick better stocks than a computer just copying a list?
+        </p>
+
+        <p>
+          In reality, the evidence says the opposite. Multiple large-scale studies
+          have shown that the vast majority of professional fund managers
+          <strong>fail to beat a simple index tracker</strong> over a 10-year period.
+          And those that do beat it one year rarely repeat the trick the next.
+        </p>
+
+        <div class="vs-grid">
+          <div class="vs-col active">
+            <div class="vs-head">👔 Actively managed fund</div>
+            <div class="vs-row">High annual fees (often 1–2%)</div>
+            <div class="vs-row">Manager tries to pick winners</div>
+            <div class="vs-row">Lots of buying &amp; selling</div>
+            <div class="vs-row">Most underperform the market</div>
+            <div class="vs-row">Hard to know which to choose</div>
+          </div>
+          <div class="vs-col passive">
+            <div class="vs-head">🌍 Index tracker fund</div>
+            <div class="vs-row">Very low fees (often 0.1–0.25%)</div>
+            <div class="vs-row">Automatically copies the market</div>
+            <div class="vs-row">Minimal trading, tax efficient</div>
+            <div class="vs-row">Matches market returns reliably</div>
+            <div class="vs-row">Simple — just pick one and go</div>
+          </div>
+        </div>
+
+        <p>
+          That fee difference matters more than it sounds. A 1.5% annual fee versus
+          a 0.15% fee might look tiny — but over 40 years of compounding, it can
+          cost you <strong>tens of thousands of pounds</strong> in lost returns.
+        </p>
+
+        <div class="quote-box">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">
+            A low-cost index fund is the most sensible equity investment for the great majority of investors.
+          </p>
+          <p class="quote-attr">— Warren Buffett, widely considered the greatest investor of all time</p>
+        </div>
+
+        <div class="takeaway" style="margin-top:20px;">
+          <p>
+            💡 You don't need to pick the right company. You don't need to time the market.
+            You just need to own <strong>all of it</strong> — cheaply — and wait.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- NEXT PAGE LINK -->
+      <a class="next-nav fade-up delay-4" href="how-do-i-start.html">
+        <div>
+          <div class="next-nav-text">Up next →</div>
+          <div class="next-nav-title">How do I start?</div>
+        </div>
+        <span class="next-arrow">→</span>
+      </a>
+
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Compoundly</strong> — made to help young people think about money differently.<br>
+        For educational purposes only, not financial advice. Past returns do not guarantee future results.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

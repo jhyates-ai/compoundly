@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compoundly — What is compounding?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:         #c0152a;
+      --primary-light:   #fdedf0;
+      --secondary:       #1a3fa3;
+      --secondary-mid:   #b8c8f5;
+      --secondary-light: #edf0fc;
+      --ink:             #0f1623;
+      --muted:           #5f6e85;
+      --bg:              #f8f8fb;
+      --white:           #ffffff;
+      --radius:          14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav {
+      padding: 22px 0;
+      border-bottom: 1px solid #e8e8e4;
+      background: var(--white);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 760px; margin: 0 auto; padding: 0 24px;
+    }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-back { font-size: 0.85rem; color: var(--secondary); text-decoration: none; font-weight: 500; transition: opacity 0.15s; }
+    .nav-back:hover { opacity: 0.7; }
+
+    /* PAGE HEADER */
+    .page-header { padding: 56px 0 48px; }
+    .page-label { display: inline-block; background: var(--secondary-light); color: var(--secondary); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 20px; }
+    .page-header h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,5vw,3rem); letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 16px; }
+    .page-header h1 em { font-style: italic; color: var(--primary); }
+    .page-header .intro { font-size: 1.05rem; color: var(--muted); font-weight: 300; max-width: 560px; line-height: 1.7; }
+
+    /* CONTENT */
+    .content { padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px; }
+
+    .card { background: var(--white); border: 1px solid #e8e8e4; border-radius: var(--radius); padding: 40px 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary); margin-bottom: 10px; }
+    .card h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; letter-spacing: -0.4px; line-height: 1.2; margin-bottom: 18px; }
+    .card h2 em { font-style: italic; color: var(--primary); }
+    .card p { font-size: 1rem; color: var(--muted); line-height: 1.75; margin-bottom: 16px; }
+    .card p:last-of-type { margin-bottom: 0; }
+    .card p strong { color: var(--ink); font-weight: 600; }
+
+    /* =============================================
+       SNOWBALL ANALOGY
+       ============================================= */
+    .analogy-box {
+      background: var(--secondary-light);
+      border: 1.5px solid var(--secondary-mid);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin: 24px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .analogy-icon { font-size: 2.2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .analogy-text { font-size: 0.95rem; color: var(--secondary); line-height: 1.65; }
+    .analogy-text strong { color: var(--ink); }
+
+    /* =============================================
+       SIMPLE vs COMPOUND COMPARISON TABLE
+       ============================================= */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    @media (max-width: 540px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .compare-col {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #e8e8e4;
+    }
+
+    /* Column header */
+    .compare-col .col-header {
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compare-col.simple .col-header  { background: #f5f5f5; color: var(--muted); }
+    .compare-col.compound .col-header { background: var(--secondary); color: var(--white); }
+
+    .col-header .col-icon { font-size: 1.3rem; }
+
+    /* Each row inside the column */
+    .compare-col .col-row {
+      padding: 13px 18px;
+      font-size: 0.88rem;
+      border-top: 1px solid #f0f0ed;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+    }
+
+    .compare-col .col-row .yr { color: var(--muted); font-size: 0.8rem; }
+
+    .compare-col.simple  .col-row .val { font-weight: 600; color: var(--muted); }
+    .compare-col.compound .col-row .val { font-weight: 700; color: var(--secondary); }
+
+    /* Final row highlight */
+    .compare-col .col-row.final { background: var(--bg); }
+    .compare-col.compound .col-row.final .val { color: var(--primary); font-size: 1rem; }
+
+    /* =============================================
+       VISUAL COMPARISON CHART (Canvas)
+       ============================================= */
+    .chart-wrap {
+      margin: 28px 0 8px;
+      position: relative;
+    }
+
+    #compareChart { display: block; width: 100%; border-radius: 8px; }
+
+    .chart-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 20px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* =============================================
+       THE "RULE OF 72" CALLOUT
+       ============================================= */
+    .rule-box {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin: 24px 0;
+    }
+
+    .rule-box .rule-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary-mid); margin-bottom: 10px; }
+    .rule-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 12px; letter-spacing: -0.3px; }
+    .rule-box p { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 12px; }
+    .rule-box p:last-child { margin-bottom: 0; }
+    .rule-box strong { color: var(--secondary-mid); }
+
+    /* Big number display */
+    .rule-examples {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) { .rule-examples { grid-template-columns: 1fr; } }
+
+    .rule-item {
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .rule-item .rule-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .rule-item .rule-desc { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+    /* =============================================
+       KEY TAKEAWAY
+       ============================================= */
+    .takeaway {
+      background: var(--secondary-light);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 10px 10px 0;
+      padding: 18px 22px;
+      margin-top: 8px;
+    }
+
+    .takeaway p { font-size: 0.95rem; color: var(--secondary); font-weight: 500; margin-bottom: 0; line-height: 1.6; }
+
+    /* =============================================
+       NEXT PAGE NAV
+       ============================================= */
+    .next-nav {
+      background: var(--white);
+      border: 1px solid #e8e8e4;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-decoration: none;
+      transition: box-shadow 0.15s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .next-nav:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.09); transform: translateY(-2px); }
+    .next-nav-text  { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .next-nav-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--ink); letter-spacing: -0.2px; }
+    .next-arrow     { font-size: 1.5rem; color: var(--secondary); flex-shrink: 0; }
+
+    /* FOOTER */
+    footer { padding: 32px 0; border-top: 1px solid #e8e8e4; text-align: center; }
+    footer p { font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up  { animation: fadeUp 0.6s ease both; }
+    .delay-1  { animation-delay: 0.1s; }
+    .delay-2  { animation-delay: 0.22s; }
+    .delay-3  { animation-delay: 0.34s; }
+    .delay-4  { animation-delay: 0.46s; }
+
+    @media (max-width: 600px) {
+      .card { padding: 28px 20px; }
+      .rule-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="index.html">Compoundly</a>
+      <a class="nav-back" href="index.html">← Back to home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <header class="page-header fade-up">
+      <div class="page-label">Learn more</div>
+      <h1>What is <em>compounding?</em></h1>
+      <p class="intro">
+        Compounding is the reason that starting young matters so much more than
+        starting with a large amount. Here's why — with numbers to prove it.
+      </p>
+    </header>
+
+    <section class="content">
+
+      <!-- =============================================
+           SECTION 1: THE BASIC IDEA
+           ============================================= -->
+      <div class="card fade-up delay-1">
+        <div class="section-label">The idea</div>
+        <h2>Your returns start <em>earning returns</em></h2>
+
+        <p>
+          Interest is money you earn on top of money you've saved or invested.
+          Simple enough. But compounding takes it a step further:
+          <strong>your interest earns interest too.</strong>
+        </p>
+
+        <p>
+          Every year, your pot grows — and the following year, you earn interest
+          on the bigger pot. Then it grows again. Then you earn interest on
+          <em>that</em> bigger pot. And so on, year after year, for decades.
+          The longer this goes on, the faster it accelerates.
+        </p>
+
+        <div class="analogy-box">
+          <span class="analogy-icon">⛄</span>
+          <p class="analogy-text">
+            Think of rolling a snowball down a hill. At first it's tiny and moves
+            slowly. But as it rolls, it picks up more snow and gets bigger.
+            The bigger it gets, <strong>the more snow it picks up with each turn.</strong>
+            Your investment works the same way — the bigger it gets, the faster it grows.
+          </p>
+        </div>
+
+        <p>
+          This might sound small in the early years. But give it 20, 30, or 40 years
+          and the difference becomes extraordinary.
+        </p>
+      </div>
+
+      <!-- =============================================
+           SECTION 2: SIMPLE vs COMPOUND
+           ============================================= -->
+      <div class="card fade-up delay-2">
+        <div class="section-label">Simple vs compound</div>
+        <h2>The same money. <em>Very different results.</em></h2>
+
+        <p>
+          Let's say you invest <strong>£1,000</strong> and it earns <strong>10% per year.</strong>
+          Here's the difference between simple interest (where you only ever earn
+          interest on your original £1,000) and compound interest (where you
+          earn interest on your growing total).
+        </p>
+
+        <!-- Side-by-side table -->
+        <div class="compare-grid">
+
+          <div class="compare-col simple">
+            <div class="col-header">
+              <span class="col-icon">📏</span>
+              Simple interest
+            </div>
+            <!-- Rows filled by JS -->
+            <div id="simple-rows"></div>
+          </div>
+
+          <div class="compare-col compound">
+            <div class="col-header">
+              <span class="col-icon">🚀</span>
+              Compound interest
+            </div>
+            <!-- Rows filled by JS -->
+            <div id="compound-rows"></div>
+          </div>
+
+        </div>
+
+        <p>
+          With simple interest you earn the same £100 every single year —
+          because it's always 10% of the original £1,000.
+          With compounding, each year's interest is added to the pot, so
+          <strong>you earn more every year</strong> without putting in another penny.
+        </p>
+
+        <!-- Chart -->
+        <div class="chart-wrap">
+          <canvas id="compareChart" height="240"></canvas>
+          <div class="chart-axis">
+            <span>Year 0</span>
+            <span>Year 5</span>
+            <span>Year 10</span>
+            <span>Year 15</span>
+            <span>Year 20</span>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#1a3fa3;"></span>
+              Compound interest
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#b8c8f5;"></span>
+              Simple interest
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#e8e8e4;"></span>
+              Original £1,000
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================
+           SECTION 3: WHY TIME MATTERS SO MUCH
+           ============================================= -->
+      <div class="card fade-up delay-3">
+        <div class="section-label">Why starting young is everything</div>
+        <h2>Time is the <em>secret ingredient</em></h2>
+
+        <p>
+          The really powerful thing about compounding is that it rewards time
+          more than it rewards the amount you invest. Starting ten years earlier
+          can make a bigger difference than doubling the amount you put in.
+        </p>
+
+        <p>
+          Here's a real example. Imagine two people both invest £100 a month
+          at a 10% annual return:
+        </p>
+
+        <!-- Two person comparison -->
+        <div class="compare-grid" style="margin: 24px 0;">
+
+          <div class="compare-col simple">
+            <div class="col-header" style="background:#f5f5f5; color:var(--muted);">
+              <span class="col-icon">🧑</span>
+              Alex — starts at 25
+            </div>
+            <div class="col-row"><span class="yr">Starts investing</span><span class="val">Age 25</span></div>
+            <div class="col-row"><span class="yr">Monthly amount</span><span class="val">£100</span></div>
+            <div class="col-row"><span class="yr">Years invested</span><span class="val">35 years</span></div>
+            <div class="col-row"><span class="yr">Total paid in</span><span class="val">£42,000</span></div>
+            <div class="col-row final"><span class="yr">Pot at age 60</span><span class="val" id="alex-val">—</span></div>
+          </div>
+
+          <div class="compare-col compound">
+            <div class="col-header">
+              <span class="col-icon">🧒</span>
+              Sam — starts at 18
+            </div>
+            <div class="col-row" style="background:var(--white);"><span class="yr" style="color:rgba(255,255,255,0.5);">Starts investing</span><span style="font-weight:600;color:var(--secondary-mid);">Age 18</span></div>
+            <div class="col-row" style="background:var(--white);"><span class="yr" style="color:rgba(255,255,255,0.5);">Monthly amount</span><span style="font-weight:600;color:var(--secondary-mid);">£100</span></div>
+            <div class="col-row" style="background:var(--white);"><span class="yr" style="color:rgba(255,255,255,0.5);">Years invested</span><span style="font-weight:600;color:var(--secondary-mid);">42 years</span></div>
+            <div class="col-row" style="background:var(--white);"><span class="yr" style="color:rgba(255,255,255,0.5);">Total paid in</span><span style="font-weight:600;color:var(--secondary-mid);">£50,400</span></div>
+            <div class="col-row final" style="background:rgba(255,255,255,0.05);"><span class="yr" style="color:rgba(255,255,255,0.5);">Pot at age 60</span><span style="font-weight:700;color:var(--white);font-size:1rem;" id="sam-val">—</span></div>
+          </div>
+
+        </div>
+
+        <p>
+          Sam invests only <strong>£8,400 more</strong> than Alex in total —
+          but because those extra 7 years are at the <em>start</em> of the journey,
+          when compounding has the most time to work, the difference in the final
+          pot is enormous.
+        </p>
+
+        <div class="takeaway">
+          <p>
+            💡 The best time to start investing was yesterday.
+            <strong>The second best time is today.</strong>
+            Even small amounts invested now are worth far more than larger amounts invested later.
+          </p>
+        </div>
+      </div>
+
+      <!-- =============================================
+           SECTION 4: RULE OF 72
+           ============================================= -->
+      <div class="rule-box fade-up delay-4">
+        <div class="rule-label">Bonus: a useful trick</div>
+        <h3>The Rule of 72 🧮</h3>
+        <p>
+          Want to quickly work out how long it takes for your money to double?
+          Divide <strong>72</strong> by your annual return percentage.
+          That's roughly how many years until your money doubles.
+        </p>
+        <div class="rule-examples">
+          <div class="rule-item">
+            <span class="rule-val">~7 yrs</span>
+            <span class="rule-desc">at 10% return<br>(72 ÷ 10)</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-val">~9 yrs</span>
+            <span class="rule-desc">at 8% return<br>(72 ÷ 8)</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-val">~12 yrs</span>
+            <span class="rule-desc">at 6% return<br>(72 ÷ 6)</span>
+          </div>
+        </div>
+        <p style="margin-top:16px;">
+          So at 10% a year, your money doubles every 7 years.
+          Start with £1,000 at age 18 and never add another penny —
+          by age 60 it will have doubled <strong>6 times over.</strong>
+        </p>
+      </div>
+
+      <!-- NEXT PAGE LINK -->
+      <a class="next-nav fade-up" href="what-should-i-invest-in.html">
+        <div>
+          <div class="next-nav-text">Up next →</div>
+          <div class="next-nav-title">What should I invest in?</div>
+        </div>
+        <span class="next-arrow">→</span>
+      </a>
+
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Compoundly</strong> — made to help young people think about money differently.<br>
+        For educational purposes only, not financial advice. Past returns do not guarantee future results.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // -------------------------------------------------------
+    // 1. BUILD SIMPLE vs COMPOUND TABLE ROWS
+    //    £1,000 at 10% per year, years 1–20
+    // -------------------------------------------------------
+    var principal = 1000;
+    var rate      = 0.10;
+    var showYears = [1, 2, 5, 10, 15, 20];
+
+    var simpleRows   = document.getElementById('simple-rows');
+    var compoundRows = document.getElementById('compound-rows');
+
+    showYears.forEach(function (yr) {
+      var simpleVal   = principal + (principal * rate * yr);
+      var compoundVal = principal * Math.pow(1 + rate, yr);
+      var isFinal     = (yr === 20);
+
+      var sRow = document.createElement('div');
+      sRow.className = 'col-row' + (isFinal ? ' final' : '');
+      sRow.innerHTML =
+        '<span class="yr">Year ' + yr + '</span>' +
+        '<span class="val">£' + Math.round(simpleVal).toLocaleString('en-GB') + '</span>';
+      simpleRows.appendChild(sRow);
+
+      var cRow = document.createElement('div');
+      cRow.className = 'col-row' + (isFinal ? ' final' : '');
+      cRow.innerHTML =
+        '<span class="yr">Year ' + yr + '</span>' +
+        '<span class="val">£' + Math.round(compoundVal).toLocaleString('en-GB') + '</span>';
+      compoundRows.appendChild(cRow);
+    });
+
+    // -------------------------------------------------------
+    // 2. DRAW COMPARISON CHART
+    //    Shows simple, compound and original over 20 years
+    // -------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // Calculate Alex and Sam pots and update table
+      function calcPot(monthly, rate, years) {
+        var pot = 0;
+        for (var y = 1; y <= years; y++) {
+          pot = (pot + monthly * 12) * (1 + rate);
+        }
+        return Math.round(pot);
+      }
+
+      var alexPot = calcPot(100, 0.10, 35);
+      var samPot  = calcPot(100, 0.10, 42);
+
+      document.getElementById('alex-val').textContent =
+        '£' + alexPot.toLocaleString('en-GB');
+      document.getElementById('sam-val').textContent =
+        '£' + samPot.toLocaleString('en-GB');
+
+      // Draw chart
+      var canvas   = document.getElementById('compareChart');
+      var ctx      = canvas.getContext('2d');
+      var dpr      = window.devicePixelRatio || 1;
+      var displayW = canvas.parentElement.clientWidth || 600;
+      var displayH = 240;
+
+      canvas.width  = displayW * dpr;
+      canvas.height = displayH * dpr;
+      ctx.setTransform(1,0,0,1,0,0);
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, displayW, displayH);
+
+      var years = 20;
+      var p     = 1000;
+      var r     = 0.10;
+
+      // Build data arrays (year 0 to 20)
+      var simpleData   = [];
+      var compoundData = [];
+      for (var y = 0; y <= years; y++) {
+        simpleData.push(p + p * r * y);
+        compoundData.push(p * Math.pow(1 + r, y));
+      }
+
+      var maxVal = compoundData[years];
+      var n      = compoundData.length;
+
+      var padL = 24, padR = 24, padT = 24, padB = 20;
+      var cW = displayW - padL - padR;
+      var cH = displayH - padT - padB;
+
+      function toX(i) { return padL + (i / (n - 1)) * cW; }
+      function toY(v) { return padT + cH - (v / maxVal) * cH; }
+
+      // Original line (flat)
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(p));
+      ctx.lineTo(toX(n-1), toY(p));
+      ctx.strokeStyle = '#e0e0e0';
+      ctx.lineWidth   = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Simple interest area
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(simpleData[0]));
+      for (var i = 1; i < n; i++) ctx.lineTo(toX(i), toY(simpleData[i]));
+      ctx.lineTo(toX(n-1), toY(p));
+      ctx.lineTo(toX(0), toY(p));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(184,200,245,0.35)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(simpleData[0]));
+      for (var i = 1; i < n; i++) ctx.lineTo(toX(i), toY(simpleData[i]));
+      ctx.strokeStyle = '#b8c8f5';
+      ctx.lineWidth   = 2;
+      ctx.stroke();
+
+      // Compound interest area
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(compoundData[0]));
+      for (var i = 1; i < n; i++) ctx.lineTo(toX(i), toY(compoundData[i]));
+      ctx.lineTo(toX(n-1), toY(p));
+      ctx.lineTo(toX(0), toY(p));
+      ctx.closePath();
+      var grad = ctx.createLinearGradient(0, padT, 0, displayH - padB);
+      grad.addColorStop(0, 'rgba(26,63,163,0.5)');
+      grad.addColorStop(1, 'rgba(26,63,163,0.05)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(compoundData[0]));
+      for (var i = 1; i < n; i++) ctx.lineTo(toX(i), toY(compoundData[i]));
+      ctx.strokeStyle = '#1a3fa3';
+      ctx.lineWidth   = 2.5;
+      ctx.lineJoin    = 'round';
+      ctx.stroke();
+
+      // End labels
+      ctx.font      = '600 11px "DM Sans", sans-serif';
+      ctx.textAlign = 'right';
+
+      ctx.fillStyle = '#1a3fa3';
+      ctx.fillText(
+        '£' + Math.round(compoundData[years]).toLocaleString('en-GB'),
+        toX(n-1) - 6,
+        toY(compoundData[years]) - 8
+      );
+
+      ctx.fillStyle = '#5f6e85';
+      ctx.fillText(
+        '£' + Math.round(simpleData[years]).toLocaleString('en-GB'),
+        toX(n-1) - 6,
+        toY(simpleData[years]) - 8
+      );
+    });
+  </script>
+
+</body>
+</html>

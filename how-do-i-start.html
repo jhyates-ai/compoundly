@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compoundly — How do I start?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:#c0152a; --primary-light:#fdedf0;
+      --secondary:#1a3fa3; --secondary-mid:#b8c8f5; --secondary-light:#edf0fc;
+      --ink:#0f1623; --muted:#5f6e85; --bg:#f8f8fb; --white:#ffffff; --radius:14px;
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    .container { max-width:760px; margin:0 auto; padding:0 24px; }
+
+    nav { padding:22px 0; border-bottom:1px solid #e8e8e4; background:var(--white); position:sticky; top:0; z-index:100; }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; max-width:760px; margin:0 auto; padding:0 24px; }
+    .logo { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--primary); text-decoration:none; letter-spacing:-0.5px; }
+    .nav-back { font-size:0.85rem; color:var(--secondary); text-decoration:none; font-weight:500; transition:opacity 0.15s; }
+    .nav-back:hover { opacity:0.7; }
+
+    .page-header { padding:56px 0 48px; }
+    .page-label { display:inline-block; background:var(--secondary-light); color:var(--secondary); font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:6px 16px; border-radius:100px; margin-bottom:20px; }
+    .page-header h1 { font-family:'DM Serif Display',serif; font-size:clamp(2rem,5vw,3rem); letter-spacing:-0.8px; line-height:1.15; margin-bottom:16px; }
+    .page-header h1 em { font-style:italic; color:var(--primary); }
+    .page-header .intro { font-size:1.05rem; color:var(--muted); font-weight:300; max-width:560px; line-height:1.7; }
+
+    .content { padding-bottom:80px; display:flex; flex-direction:column; gap:28px; }
+
+    .card { background:var(--white); border:1px solid #e8e8e4; border-radius:var(--radius); padding:40px 36px; box-shadow:0 4px 20px rgba(0,0,0,0.04); }
+    .section-label { font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--secondary); margin-bottom:10px; }
+    .card h2 { font-family:'DM Serif Display',serif; font-size:1.7rem; letter-spacing:-0.4px; line-height:1.2; margin-bottom:18px; }
+    .card h2 em { font-style:italic; color:var(--primary); }
+    .card p { font-size:1rem; color:var(--muted); line-height:1.75; margin-bottom:16px; }
+    .card p:last-of-type { margin-bottom:0; }
+    .card p strong { color:var(--ink); font-weight:600; }
+
+    /* =============================================
+       AGE SPLIT — two columns, under 18 / over 18
+       ============================================= */
+    .age-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 540px) { .age-split { grid-template-columns: 1fr; } }
+
+    .age-col {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #e8e8e4;
+    }
+
+    .age-col .age-head {
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .age-col.under .age-head { background: var(--secondary-light); color: var(--secondary); }
+    .age-col.over  .age-head { background: var(--secondary); color: var(--white); }
+
+    .age-row {
+      padding: 12px 18px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      border-top: 1px solid #f0f0ed;
+      background: var(--white);
+      line-height: 1.55;
+    }
+
+    /* =============================================
+       JISA / CTF TIMELINE
+       Shows the milestones from birth to 18
+       ============================================= */
+    .timeline-wrap { margin: 28px 0; }
+
+    .tl-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      position: relative;
+    }
+
+    /* Vertical connecting line */
+    .tl-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 38px;
+      bottom: 0;
+      width: 2px;
+      background: var(--secondary-mid);
+    }
+
+    .tl-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      z-index: 1;
+      position: relative;
+    }
+
+    .tl-dot.blue  { background: var(--secondary); color: var(--white); }
+    .tl-dot.light { background: var(--secondary-light); color: var(--secondary); }
+    .tl-dot.red   { background: var(--primary); color: var(--white); }
+
+    .tl-body h3 { font-size: 0.97rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .tl-body p  { font-size: 0.87rem; color: var(--muted); line-height: 1.65; margin-bottom: 0; }
+
+    /* =============================================
+       "YOU MIGHT ALREADY HAVE ONE" CALLOUT
+       ============================================= */
+    .already-box {
+      background: #fff8e6;
+      border: 1.5px solid #f5d78b;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin: 24px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .already-icon { font-size: 2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .already-text { font-size: 0.93rem; color: var(--ink); line-height: 1.65; }
+    .already-text strong { color: #9a6c00; }
+
+    /* =============================================
+       STEPS — for the over-18 section
+       ============================================= */
+    .steps { display:flex; flex-direction:column; gap:0; margin:24px 0; }
+
+    .step {
+      display:flex; gap:18px; align-items:flex-start;
+      padding:22px 0;
+      border-bottom:1px solid #f0f0ed;
+    }
+    .step:last-child { border-bottom:none; padding-bottom:0; }
+    .step:first-child { padding-top:0; }
+
+    .step-num {
+      width:40px; height:40px; border-radius:50%;
+      background:var(--secondary); color:var(--white);
+      font-family:'DM Serif Display',serif; font-size:1rem; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; margin-top:2px;
+    }
+
+    .step-body h3 { font-size:0.97rem; font-weight:600; color:var(--ink); margin-bottom:5px; }
+    .step-body p  { font-size:0.88rem; color:var(--muted); line-height:1.65; margin-bottom:0; }
+    .step-body p strong { color:var(--ink); }
+
+    /* Platform tiles */
+    .platform-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(148px,1fr));
+      gap:12px; margin:20px 0;
+    }
+
+    .platform-tile {
+      background:var(--secondary-light); border:1.5px solid var(--secondary-mid);
+      border-radius:12px; padding:16px 12px; text-align:center;
+      transition:transform 0.15s, box-shadow 0.15s;
+    }
+    .platform-tile:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(26,63,163,0.1); }
+    .platform-tile .pt-icon  { font-size:1.7rem; display:block; margin-bottom:7px; line-height:1; }
+    .platform-tile .pt-name  { font-size:0.85rem; font-weight:600; color:var(--secondary); display:block; }
+    .platform-tile .pt-desc  { font-size:0.7rem; color:var(--muted); display:block; margin-top:3px; }
+
+    /* Do / Don't */
+    .do-dont { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0; }
+    @media (max-width:500px) { .do-dont { grid-template-columns:1fr; } }
+
+    .do-col .dd-header   { background:#e6f7f0; color:#1a7a52; padding:12px 16px; font-size:0.8rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; border-radius:10px 10px 0 0; }
+    .dont-col .dd-header { background:var(--primary-light); color:var(--primary); padding:12px 16px; font-size:0.8rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; border-radius:10px 10px 0 0; }
+
+    .dd-item { background:var(--bg); border-top:1px solid #f0f0ed; padding:10px 14px; font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:7px; line-height:1.5; }
+    .dd-item:last-child { border-radius:0 0 10px 10px; }
+
+    .takeaway { background:var(--secondary-light); border-left:3px solid var(--secondary); border-radius:0 10px 10px 0; padding:18px 22px; }
+    .takeaway p { font-size:0.95rem; color:var(--secondary); font-weight:500; margin-bottom:0; line-height:1.6; }
+
+    /* Final motivational card */
+    .final-card { background:var(--ink); color:var(--white); border-radius:var(--radius); padding:40px 36px; text-align:center; }
+    .final-icon { font-size:3rem; display:block; margin-bottom:16px; }
+    .final-card h2 { font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--white); letter-spacing:-0.4px; margin-bottom:14px; line-height:1.2; }
+    .final-card h2 em { font-style:italic; color:var(--secondary-mid); }
+    .final-card p { font-size:0.95rem; color:rgba(255,255,255,0.65); line-height:1.75; max-width:500px; margin:0 auto 24px; }
+    .final-btn { display:inline-block; background:var(--primary); color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.95rem; font-weight:600; padding:15px 32px; border-radius:100px; text-decoration:none; transition:background 0.15s, transform 0.15s; }
+    .final-btn:hover { background:#a01020; transform:translateY(-2px); }
+
+    footer { padding:32px 0; border-top:1px solid #e8e8e4; text-align:center; }
+    footer p { font-size:0.8rem; color:var(--muted); line-height:1.8; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up  { animation:fadeUp 0.6s ease both; }
+    .delay-1  { animation-delay:0.1s; }
+    .delay-2  { animation-delay:0.22s; }
+    .delay-3  { animation-delay:0.34s; }
+    .delay-4  { animation-delay:0.44s; }
+
+    @media (max-width:600px) {
+      .card { padding:28px 20px; }
+      .final-card { padding:32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="index.html">Compoundly</a>
+      <a class="nav-back" href="index.html">← Back to home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <header class="page-header fade-up">
+      <div class="page-label">Learn more</div>
+      <h1>How do I <em>start?</em></h1>
+      <p class="intro">
+        Here's the honest answer — including what you can do right now,
+        what you'll need to wait until 18 for, and why there's a very good
+        chance money is already being invested in your name.
+      </p>
+    </header>
+
+    <section class="content">
+
+      <!-- ============================================================
+           SECTION 1: THE AGE QUESTION
+           ============================================================ -->
+      <div class="card fade-up delay-1">
+        <div class="section-label">First things first</div>
+        <h2>What can I actually do <em>at my age?</em></h2>
+
+        <p>
+          In the UK, you have to be <strong>18 years old</strong> to open your own
+          investment account. You can't open a Stocks &amp; Shares ISA or buy
+          shares independently until then — that's just the law.
+        </p>
+
+        <p>
+          But that doesn't mean nothing is happening. Here's what applies depending
+          on your age:
+        </p>
+
+        <div class="age-split">
+          <div class="age-col under">
+            <div class="age-head">🧒 Under 18</div>
+            <div class="age-row">Can't open your own investment account</div>
+            <div class="age-row">But a parent or guardian can invest for you via a Junior ISA or Child Trust Fund</div>
+            <div class="age-row">You can view your Junior ISA from age 16</div>
+            <div class="age-row">You can take control of it at 16 — but can't withdraw until 18</div>
+            <div class="age-row">At 18 it automatically becomes yours, fully</div>
+          </div>
+          <div class="age-col over">
+            <div class="age-head">🧑 18 and over</div>
+            <div class="age-row">Can open your own Stocks &amp; Shares ISA</div>
+            <div class="age-row">Can invest up to £20,000 per year tax-free</div>
+            <div class="age-row">Can buy shares, ETFs and tracker funds directly</div>
+            <div class="age-row">Full control over your own account</div>
+            <div class="age-row">Junior ISA converts to an adult ISA automatically</div>
+          </div>
+        </div>
+
+        <p>
+          The key message: even if you're 14 or 15, you're not just sitting idle —
+          there's most likely an account already growing in your name.
+          Read on.
+        </p>
+      </div>
+
+
+      <!-- ============================================================
+           SECTION 2: THE JISA / CTF — you probably already have one
+           ============================================================ -->
+      <div class="card fade-up delay-2">
+        <div class="section-label">The account you might not know about</div>
+        <h2>You probably <em>already have money</em> invested</h2>
+
+        <p>
+          Between 2002 and 2011, the UK government automatically opened a
+          <strong>Child Trust Fund (CTF)</strong> for every child born in the UK — and
+          put a small amount of money into it. If you were born in that window,
+          you have one. Your parents may have added to it over the years.
+        </p>
+
+        <p>
+          Since 2011, the scheme has been replaced by the
+          <strong>Junior ISA (JISA)</strong>. Parents can open a Junior ISA for
+          a child at any point from birth, and contribute up to
+          <strong>£9,000 per year</strong> into it tax-free.
+        </p>
+
+        <div class="already-box">
+          <span class="already-icon">💡</span>
+          <div class="already-text">
+            <strong>There's a good chance you already have one of these accounts</strong>
+            — and money may have been quietly growing inside it for years,
+            without you even knowing it existed. It's worth asking your parents
+            or guardian whether they've opened one for you, and how much is in it.
+          </div>
+        </div>
+
+        <p>
+          Here's how these accounts work across the key milestones of your life:
+        </p>
+
+        <!-- Timeline from birth to 18 -->
+        <div class="timeline-wrap">
+
+          <div class="tl-item">
+            <div class="tl-dot blue">🐣</div>
+            <div class="tl-body">
+              <h3>From birth — a parent opens the account</h3>
+              <p>A parent or guardian opens a Junior ISA or Child Trust Fund in your name. They — and other family members like grandparents — can add money to it. You can't touch it and neither can they.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot light">👀</div>
+            <div class="tl-body">
+              <h3>Age 16 — you can see it and take control</h3>
+              <p>At 16, the account legally becomes yours to manage. You can see the balance, check how it's invested, and decide whether to move it to a different provider or fund. You still cannot withdraw any money — but you're in charge of it.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot red">🎉</div>
+            <div class="tl-body">
+              <h3>Age 18 — full access, it's yours completely</h3>
+              <p>On your 18th birthday, the Junior ISA automatically converts into an adult Stocks &amp; Shares ISA. You can withdraw the money, continue investing it, or transfer it — it's entirely your decision. Whatever has been growing in there for 18 years is now fully yours to use as you wish.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="takeaway">
+          <p>
+            💡 <strong>Action to take right now:</strong> Ask a parent or guardian
+            "Do I have a Junior ISA or Child Trust Fund, and how much is in it?"
+            You might be pleasantly surprised.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- ============================================================
+           SECTION 3: WHEN YOU TURN 18 — step by step
+           ============================================================ -->
+      <div class="card fade-up delay-3">
+        <div class="section-label">When you turn 18</div>
+        <h2>How to open your own <em>investment account</em></h2>
+
+        <p>
+          The moment you turn 18, you can start investing completely independently.
+          Here's the simple five-step process:
+        </p>
+
+        <div class="steps">
+
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Decide how much you can invest each month</h3>
+              <p>Even <strong>£20 or £30 a month</strong> is a meaningful start. The habit and the time in the market matter far more than the size. Decide on an amount you won't miss and can commit to consistently.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Open a Stocks &amp; Shares ISA</h3>
+              <p>This is a tax-free wrapper for your investments. Any growth inside it — whether from rising share prices or dividends — <strong>is completely free from tax, forever.</strong> You can invest up to £20,000 per year. Over decades of compounding, the tax saving alone can be worth a significant sum.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Choose a platform (app or website)</h3>
+              <p>This is where you'll hold your ISA and make your investments. Look for low fees and ease of use. Some popular UK options:</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Platform tiles -->
+        <div class="platform-grid">
+          <div class="platform-tile">
+            <span class="pt-icon">🌱</span>
+            <span class="pt-name">Vanguard</span>
+            <span class="pt-desc">Very low fees, ideal for beginners</span>
+          </div>
+          <div class="platform-tile">
+            <span class="pt-icon">🏆</span>
+            <span class="pt-name">Hargreaves Lansdown</span>
+            <span class="pt-desc">UK's largest, very easy to use</span>
+          </div>
+          <div class="platform-tile">
+            <span class="pt-icon">🍀</span>
+            <span class="pt-name">Moneybox</span>
+            <span class="pt-desc">App-based, great for small amounts</span>
+          </div>
+          <div class="platform-tile">
+            <span class="pt-icon">⚡</span>
+            <span class="pt-name">Trading 212</span>
+            <span class="pt-desc">Commission-free, modern app</span>
+          </div>
+        </div>
+
+        <div class="steps" style="margin-top:4px;">
+
+          <div class="step" style="padding-top:20px;">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h3>Pick a global index tracker fund</h3>
+              <p>Choose a low-cost fund that tracks a broad global index — like the <strong>FTSE All World</strong> or <strong>MSCI World.</strong> Look for an "ongoing charge figure" (OCF) of under 0.25% per year. Vanguard's FTSE All-World ETF and Fidelity's Index World Fund are two widely-recommended examples.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h3>Set up a monthly direct debit — and ignore it</h3>
+              <p>Automate your contributions so they happen without you thinking about it. Then step back. <strong>Don't check the balance constantly.</strong> Short-term falls are normal and expected. Your job is simply to keep contributing and let decades of compounding do the rest.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- ============================================================
+           SECTION 4: GOLDEN RULES
+           ============================================================ -->
+      <div class="card fade-up delay-4">
+        <div class="section-label">Golden rules</div>
+        <h2>What to do — and what <em>not to do</em></h2>
+
+        <div class="do-dont">
+          <div class="do-col">
+            <div class="dd-header">✅ Do this</div>
+            <div class="dd-item">📅 Invest a fixed amount every month, no matter what</div>
+            <div class="dd-item">⏳ Think in decades, not weeks</div>
+            <div class="dd-item">💸 Reinvest dividends automatically</div>
+            <div class="dd-item">🧘 Stay calm when the market dips — it's normal</div>
+            <div class="dd-item">📚 Keep a small emergency cash fund for unexpected costs</div>
+          </div>
+          <div class="dont-col">
+            <div class="dd-header">❌ Avoid this</div>
+            <div class="dd-item">😱 Panic-selling when prices fall</div>
+            <div class="dd-item">🎰 Trying to pick individual winning stocks</div>
+            <div class="dd-item">👀 Checking your balance every day</div>
+            <div class="dd-item">📱 Taking investment tips from social media or influencers</div>
+            <div class="dd-item">💰 Investing money you'll need within the next 5 years</div>
+          </div>
+        </div>
+
+        <div class="takeaway" style="margin-top: 4px;">
+          <p>
+            💡 Only invest money you genuinely won't need for at least 5 years.
+            Keep 1–3 months of spending in a regular savings account first as
+            an emergency buffer.
+          </p>
+        </div>
+      </div>
+
+      <!-- FINAL CARD -->
+      <div class="final-card fade-up">
+        <span class="final-icon">🚀</span>
+        <h2>The best time to start is <em>now</em></h2>
+        <p>
+          Every month you wait is a month of compounding you miss out on forever.
+          You don't need a lot of money, a finance degree, or perfect timing.
+          You just need to start — and keep going.
+        </p>
+        <a class="final-btn" href="experiment.html">
+          See what your savings could grow into →
+        </a>
+      </div>
+
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Compoundly</strong> — made to help young people think about money differently.<br>
+        For educational purposes only, not financial advice. Past returns do not guarantee future results.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

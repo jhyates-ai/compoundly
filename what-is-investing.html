@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compoundly — What is investing?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       CSS VARIABLES — same red/blue theme as homepage
+       ============================================= */
+    :root {
+      --primary:         #c0152a;
+      --primary-light:   #fdedf0;
+      --secondary:       #1a3fa3;
+      --secondary-mid:   #b8c8f5;
+      --secondary-light: #edf0fc;
+      --ink:             #0f1623;
+      --muted:           #5f6e85;
+      --bg:              #f8f8fb;
+      --white:           #ffffff;
+      --radius:          14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    /* =============================================
+       NAV
+       ============================================= */
+    nav {
+      padding: 22px 0;
+      border-bottom: 1px solid #e8e8e4;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-back {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.15s;
+    }
+    .nav-back:hover { opacity: 0.7; }
+
+    /* =============================================
+       PAGE HEADER
+       ============================================= */
+    .page-header {
+      padding: 56px 0 48px;
+    }
+
+    .page-label {
+      display: inline-block;
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .page-header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .page-header h1 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .page-header .intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       SECTION BLOCKS
+       Each topic (what is it, how you make money,
+       can you lose money) is its own card.
+       ============================================= */
+    .content {
+      padding-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Main content card */
+    .card {
+      background: var(--white);
+      border: 1px solid #e8e8e4;
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+
+    /* Small section label above heading */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .card h2 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .card p:last-of-type { margin-bottom: 0; }
+
+    .card p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* =============================================
+       COMPANY ILLUSTRATION
+       Shows emoji logos of real companies in boxes
+       ============================================= */
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .company-tile {
+      background: var(--secondary-light);
+      border: 1.5px solid var(--secondary-mid);
+      border-radius: 12px;
+      padding: 20px 12px 16px;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .company-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(26,63,163,0.12);
+    }
+
+    /* Big emoji / symbol */
+    .company-tile .company-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .company-tile .company-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+    }
+
+    .company-tile .company-desc {
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Small "you own a slice" visual */
+    .slice-visual {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--primary-light);
+      border: 1.5px solid #f5b8c0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .slice-icon { font-size: 2.2rem; flex-shrink: 0; }
+
+    .slice-text { font-size: 0.92rem; color: var(--ink); line-height: 1.5; }
+    .slice-text strong { color: var(--primary); }
+
+    /* =============================================
+       HOW YOU MAKE MONEY — two illustrated rows
+       ============================================= */
+    .money-ways {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .money-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      background: var(--bg);
+      border: 1px solid #e8e8e4;
+      border-radius: 12px;
+      padding: 22px 20px;
+    }
+
+    /* Coloured icon circle */
+    .money-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .money-icon.green  { background: #e6f7f0; }
+    .money-icon.yellow { background: #fef9e6; }
+
+    .money-row-text h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .money-row-text p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* =============================================
+       CAN YOU LOSE MONEY — risk/reward visual
+       ============================================= */
+    .risk-banner {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin: 24px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .risk-icon { font-size: 2.2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+
+    .risk-text h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .risk-text p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    .risk-text strong { color: var(--secondary-mid); }
+
+    /* Simple up/down/long-run timeline graphic */
+    .timeline {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin: 24px 0 8px;
+      height: 70px;
+    }
+
+    /* Each bar in the timeline represents a rough year */
+    .bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.3s;
+    }
+
+    /* Heights go up/down/up to show volatility then overall growth */
+    .bar.up   { background: var(--secondary-mid); }
+    .bar.down { background: #f5b8c0; }
+
+    .timeline-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Key takeaway quote box */
+    .takeaway {
+      background: var(--secondary-light);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 10px 10px 0;
+      padding: 18px 22px;
+      margin-top: 8px;
+    }
+
+    .takeaway p {
+      font-size: 0.95rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       NEXT PAGE NAV — links to other Learn More pages
+       ============================================= */
+    .next-nav {
+      background: var(--white);
+      border: 1px solid #e8e8e4;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-decoration: none;
+      transition: box-shadow 0.15s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+
+    .next-nav:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+      transform: translateY(-2px);
+    }
+
+    .next-nav-text { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+
+    .next-nav-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .next-arrow {
+      font-size: 1.5rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid #e8e8e4;
+      text-align: center;
+    }
+
+    footer p { font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+
+    /* =============================================
+       MOBILE
+       ============================================= */
+    @media (max-width: 600px) {
+      .card { padding: 28px 20px; }
+      .risk-banner { flex-direction: column; gap: 12px; }
+      .company-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* =============================================
+       ANIMATIONS
+       ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up  { animation: fadeUp 0.6s ease both; }
+    .delay-1  { animation-delay: 0.1s; }
+    .delay-2  { animation-delay: 0.22s; }
+    .delay-3  { animation-delay: 0.34s; }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="index.html">Compoundly</a>
+      <a class="nav-back" href="index.html">← Back to home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header fade-up">
+      <div class="page-label">Learn more</div>
+      <h1>What is <em>investing?</em></h1>
+      <p class="intro">
+        Investing sounds complicated — but the basic idea is really simple.
+        Here's what it actually means, in plain English.
+      </p>
+    </header>
+
+    <section class="content">
+
+      <!-- =============================================
+           SECTION 1: WHAT IS A STOCK?
+           ============================================= -->
+      <div class="card fade-up delay-1">
+        <div class="section-label">The basics</div>
+        <h2>Buying a tiny piece of a <em>real company</em></h2>
+
+        <p>
+          When a big company like Apple, Google or Nike wants to grow, they sometimes
+          split the company into millions of tiny pieces called <strong>shares</strong>
+          (or stocks). They then sell those pieces to the public to raise money.
+        </p>
+
+        <p>
+          When you buy a share, you actually <strong>own a small slice of that company.</strong>
+          You are a part-owner. If the company does well and becomes more valuable,
+          your slice becomes worth more too.
+        </p>
+
+        <!-- Company tiles -->
+        <div class="company-grid">
+          <div class="company-tile">
+            <span class="company-icon">🍎</span>
+            <span class="company-name">Apple</span>
+            <span class="company-desc">iPhones &amp; Macs</span>
+          </div>
+          <div class="company-tile">
+            <span class="company-icon">🔍</span>
+            <span class="company-name">Google</span>
+            <span class="company-desc">Search &amp; YouTube</span>
+          </div>
+          <div class="company-tile">
+            <span class="company-icon">📦</span>
+            <span class="company-name">Amazon</span>
+            <span class="company-desc">Shopping &amp; Cloud</span>
+          </div>
+          <div class="company-tile">
+            <span class="company-icon">👟</span>
+            <span class="company-name">Nike</span>
+            <span class="company-desc">Trainers &amp; Sport</span>
+          </div>
+          <div class="company-tile">
+            <span class="company-icon">🎮</span>
+            <span class="company-name">Microsoft</span>
+            <span class="company-desc">Xbox &amp; Windows</span>
+          </div>
+          <div class="company-tile">
+            <span class="company-icon">🎬</span>
+            <span class="company-name">Netflix</span>
+            <span class="company-desc">Streaming</span>
+          </div>
+        </div>
+
+        <!-- Slice callout -->
+        <div class="slice-visual">
+          <span class="slice-icon">🍕</span>
+          <p class="slice-text">
+            Think of it like a pizza. Apple is the whole pizza.
+            One share is <strong>one tiny slice</strong> of it.
+            The more the pizza is worth, the more your slice is worth.
+          </p>
+        </div>
+
+        <p>
+          You don't need a lot of money to start. Some shares cost less than a few pounds,
+          and many investment apps let you buy a fraction of a share — so even £10
+          can get you started.
+        </p>
+      </div>
+
+
+      <!-- =============================================
+           SECTION 2: HOW YOU MAKE MONEY
+           ============================================= -->
+      <div class="card fade-up delay-2">
+        <div class="section-label">Making money</div>
+        <h2>Two ways your investment <em>grows</em></h2>
+
+        <p>
+          There are two main ways that owning shares can make you money.
+          You don't have to do anything — they can both happen automatically
+          while you get on with your life.
+        </p>
+
+        <div class="money-ways">
+
+          <!-- Way 1: Growth -->
+          <div class="money-row">
+            <div class="money-icon green">📈</div>
+            <div class="money-row-text">
+              <h3>Growth — your share goes up in value</h3>
+              <p>
+                If the company becomes more successful — more customers, more profit,
+                bigger products — then other people want to buy shares in it too.
+                More demand means the price goes up. Your share is now worth more
+                than you paid for it. If you sell it, you pocket the difference.
+                This is called a <strong>capital gain.</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- Way 2: Dividends -->
+          <div class="money-row">
+            <div class="money-icon yellow">💰</div>
+            <div class="money-row-text">
+              <h3>Dividends — the company pays you cash</h3>
+              <p>
+                Some companies make so much profit that they share some of it
+                directly with their shareholders — like a thank-you payment.
+                These are called <strong>dividends.</strong> You might get a small
+                amount of cash just for owning the share, even if you never sell it.
+                Many investors reinvest their dividends to buy more shares, which
+                speeds up their growth even further.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <p>
+          When you invest over many years, it tends to be the combination of both —
+          shares rising in value <em>and</em> dividends being reinvested — that builds
+          serious wealth over time.
+        </p>
+      </div>
+
+
+      <!-- =============================================
+           SECTION 3: CAN YOU LOSE MONEY?
+           ============================================= -->
+      <div class="card fade-up delay-3">
+        <div class="section-label">The honest bit</div>
+        <h2>Can you <em>lose</em> money?</h2>
+
+        <p>
+          Yes — and it's important to be honest about this. Investing is not a
+          savings account. The value of your shares can go down as well as up.
+          Companies can have bad years. Markets can fall sharply.
+        </p>
+
+        <!-- Risk banner -->
+        <div class="risk-banner">
+          <span class="risk-icon">⚠️</span>
+          <div class="risk-text">
+            <h3>Short-term: prices bounce around</h3>
+            <p>
+              In any given week, month, or even year, the value of your investment
+              might fall. This is completely normal — it happens to every investor,
+              including the most experienced ones. <strong>This is why investing is
+              for the long term, not a quick way to make money.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Simple bar chart showing up/down/upward trend -->
+        <p>
+          Here's roughly what the stock market looks like over time — bumpy in the
+          short term, but with a clear upward trend over the long run:
+        </p>
+
+        <div class="timeline" id="timeline">
+          <!-- Bars are generated by JavaScript below -->
+        </div>
+        <div class="timeline-label">
+          <span>Year 1</span>
+          <span>Year 5</span>
+          <span>Year 10</span>
+          <span>Year 20</span>
+          <span>Year 30</span>
+        </div>
+
+        <p>
+          Historically, the global stock market has gone up over most 10-year periods,
+          despite short-term crashes along the way. The longer you stay invested,
+          the more time the market has to recover from any dips.
+        </p>
+
+        <div class="takeaway">
+          <p>
+            💡 The key insight: <strong>time in the market beats timing the market.</strong>
+            Don't try to buy and sell at the perfect moment — just start early,
+            invest regularly, and leave it alone.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- NEXT PAGE LINK -->
+      <a class="next-nav fade-up" href="what-is-compounding.html">
+        <div>
+          <div class="next-nav-text">Up next →</div>
+          <div class="next-nav-title">What is compounding?</div>
+        </div>
+        <span class="next-arrow">→</span>
+      </a>
+
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Compoundly</strong> — made to help young people think about money differently.<br>
+        For educational purposes only, not financial advice.
+        Past returns do not guarantee future results.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // -------------------------------------------------------
+    // Draw the simple "bumpy but upward" bar chart
+    // to illustrate stock market behaviour over time.
+    // Heights are hand-crafted to show realistic volatility
+    // with an overall upward trend.
+    // -------------------------------------------------------
+    var barData = [
+      // [height in px, 'up' or 'down' class]
+      [18,  'up'],
+      [28,  'up'],
+      [22,  'down'],
+      [30,  'up'],
+      [24,  'down'],
+      [36,  'up'],
+      [30,  'down'],
+      [42,  'up'],
+      [38,  'down'],
+      [50,  'up'],
+      [44,  'down'],
+      [56,  'up'],
+      [50,  'down'],
+      [62,  'up'],
+      [58,  'up'],
+      [54,  'down'],
+      [64,  'up'],
+      [60,  'down'],
+      [68,  'up'],
+      [64,  'down'],
+      [70,  'up']
+    ];
+
+    var container = document.getElementById('timeline');
+
+    barData.forEach(function (d) {
+      var bar = document.createElement('div');
+      bar.className = 'bar ' + d[1];
+      bar.style.height = d[0] + 'px';
+      container.appendChild(bar);
+    });
+  </script>
+
+</body>
+</html>
